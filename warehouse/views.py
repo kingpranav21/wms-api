@@ -37,10 +37,26 @@ class RootView(APIView):
             {
                 "service": "wms-api",
                 "status": "ok",
-                "health": "/health/",
-                "login": "/api/auth/login/",
+                "endpoints": {
+                    "health": {"method": "GET", "path": "/health/"},
+                    "login": {"method": "POST", "path": "/api/auth/login/"},
+                    "refresh": {"method": "POST", "path": "/api/auth/refresh/"},
+                    "me": {"method": "GET", "path": "/api/auth/me/"},
+                    "warehouse": {"method": "GET", "path": "/api/warehouse/"},
+                    "location": {"method": "GET", "path": "/api/locations/<code>/"},
+                    "load": {"method": "POST", "path": "/api/operations/load/"},
+                    "unload": {"method": "POST", "path": "/api/operations/unload/"},
+                    "shuttle": {"method": "GET", "path": "/api/shuttle/"},
+                    "dashboard": {"method": "GET", "path": "/api/dashboard/stats/"},
+                    "users": {"methods": ["GET", "POST"], "path": "/api/users/"},
+                    "user_detail": {
+                        "methods": ["GET", "PATCH", "DELETE"],
+                        "path": "/api/users/<id>/",
+                    },
+                },
             }
         )
+
 
 
 
