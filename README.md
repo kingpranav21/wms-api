@@ -4,6 +4,7 @@ Django REST Framework backend for the Warehouse Management System take-home.
 
 **Repository:** https://github.com/kingpranav21/wms-api  
 **UI repository:** https://github.com/kingpranav21/wms-ui  
+**Hosted API:** https://wms-api-lime.vercel.app  
 
 **Supported Python:** 3.11–3.14 (developed on 3.14; use 3.12 on Render via `runtime.txt`).
 
@@ -44,7 +45,7 @@ Health check: `GET /health/` → `{"status":"ok"}`.
 ## Local vs hosted
 
 - **Local evaluation** uses SQLite via `SQLITE_PATH`.
-- **Hosted** (Render) uses PostgreSQL via `DATABASE_URL`. Schema and behaviour are the same; only the database engine differs.
+- **Hosted** uses PostgreSQL via `DATABASE_URL` (Neon on Vercel production; Render Blueprint also supported via `render.yaml`). Schema and behaviour are the same; only the database engine differs.
 
 ## Demo usernames
 

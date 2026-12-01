@@ -9,3 +9,6 @@ staticfiles/
 *.egg-info/
 dist/
 build/
+.vercel/
+.vercel
+.env*

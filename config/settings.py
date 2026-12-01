@@ -17,10 +17,17 @@ ALLOWED_HOSTS = [
     if h.strip()
 ]
 
-# Render and similar platforms inject the hostname
+# Render / Vercel inject hostnames
 RENDER_EXTERNAL_HOSTNAME = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
 if RENDER_EXTERNAL_HOSTNAME:
     ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+
+VERCEL_URL = os.environ.get("VERCEL_URL")
+if VERCEL_URL:
+    ALLOWED_HOSTS.append(VERCEL_URL)
+if ".vercel.app" not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(".vercel.app")
+
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -73,10 +80,12 @@ SQLITE_PATH = os.environ.get("SQLITE_PATH", str(BASE_DIR / "db.sqlite3"))
 
 if DATABASE_URL:
     # Simple parse without dj-database-url dependency
-    # postgres://user:pass@host:port/dbname
-    from urllib.parse import unquote, urlparse
+    # postgres://user:pass@host:port/dbname(?sslmode=require)
+    from urllib.parse import parse_qs, unquote, urlparse
 
     url = urlparse(DATABASE_URL)
+    query = parse_qs(url.query)
+    sslmode = (query.get("sslmode") or ["require"])[0]
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.postgresql",
@@ -85,8 +94,10 @@ if DATABASE_URL:
             "PASSWORD": unquote(url.password or ""),
             "HOST": url.hostname or "",
             "PORT": str(url.port or 5432),
+            "OPTIONS": {"sslmode": sslmode},
         }
     }
+
 else:
     DATABASES = {
         "default": {
