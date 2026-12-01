@@ -8,12 +8,14 @@ from warehouse.views import (
     HealthView,
     LoadView,
     LocationDetailView,
+    RootView,
     ShuttleView,
     UnloadView,
     WarehouseMapView,
 )
 
 urlpatterns = [
+    path("", RootView.as_view(), name="root"),
     path("admin/", admin.site.urls),
     path("health/", HealthView.as_view(), name="health"),
     path("api/auth/login/", LoginView.as_view(), name="login"),

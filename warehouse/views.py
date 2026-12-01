@@ -28,6 +28,22 @@ class HealthView(APIView):
         return Response({"status": "ok"})
 
 
+class RootView(APIView):
+    authentication_classes = []
+    permission_classes = []
+
+    def get(self, request):
+        return Response(
+            {
+                "service": "wms-api",
+                "status": "ok",
+                "health": "/health/",
+                "login": "/api/auth/login/",
+            }
+        )
+
+
+
 class WarehouseMapView(APIView):
     permission_classes = [IsAuthenticated]
 
