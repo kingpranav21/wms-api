@@ -2,7 +2,10 @@
 
 Django REST Framework backend for the Warehouse Management System take-home.
 
-**Supported Python:** 3.11–3.14 (developed on 3.14).
+**Repository:** https://github.com/kingpranav21/wms-api  
+**UI repository:** https://github.com/kingpranav21/wms-ui  
+
+**Supported Python:** 3.11–3.14 (developed on 3.14; use 3.12 on Render via `runtime.txt`).
 
 ## Local setup
 
